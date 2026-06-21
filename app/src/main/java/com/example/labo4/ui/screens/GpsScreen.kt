@@ -25,11 +25,20 @@ import com.example.labo4.services.GpsCaptureService
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import java.text.SimpleDateFormat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.labo4.ui.viewmodel.Factory
+import com.example.labo4.DemoDataApp
 import java.util.*
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun GpsScreen(viewModel: GpsViewModel) {
+fun GpsScreen() {
+
+    val app = LocalContext.current.applicationContext as DemoDataApp
+
+    val viewModel: GpsViewModel = viewModel(
+        factory = Factory(app.gpsRepository)
+    )
     val context = LocalContext.current
 
     // Lista de permisos requeridos por el laboratorio

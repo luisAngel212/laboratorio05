@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import androidx.lifecycle.ViewModelProvider
 
 // Estructura intermedia para emparejar ambos registros en un mismo instante
 data class ComparativeGpsRecord(
@@ -47,4 +48,17 @@ class GpsViewModel(private val gpsRepository: GpsRepository) : ViewModel() {
     }
         .flowOn(Dispatchers.Default)   // Envía el cálculo pesado fuera del hilo de la UI
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+}
+
+class Factory(
+    private val gpsRepository: GpsRepository
+) : ViewModelProvider.Factory {
+
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(GpsViewModel::class.java)) {
+            return GpsViewModel(gpsRepository) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
+    }
 }

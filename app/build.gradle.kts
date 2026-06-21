@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)          // extensiones suspend + Flow
     ksp(libs.androidx.room.compiler)                 // generador de código en tiempo de compilación
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
     // ── Google Fused Location Provider + bridge de coroutines ──
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")  // .await()
